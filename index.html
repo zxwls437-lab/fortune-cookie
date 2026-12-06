@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>너를 위한 포춘쿠키</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
+<style>
+/* VOICE: 다정하고 장난스러운 친구 · IDEA: 크리스마스 밤에 받는 포춘쿠키 · PICTURE: 톡 치면 깨지는 쿠키와 쪽지 · COLOUR: 깊은 전나무 초록, 쿠키 금색, 리본 빨강 · TYPE: Jua + Gowun Dodum */
+:root{color-scheme:dark;--bg:#0f3b2c;--bg2:#082519;--ink:#fdf6ea;--mute:#b7d3c4;--gold:#f2b544;--red:#e0483e;--paper:#fffdf6}
+*{box-sizing:border-box;min-width:0}
+body{word-break:keep-all;margin:0;min-height:100vh;background:radial-gradient(120% 80% at 50% 0%,#1b5a40,var(--bg) 55%,var(--bg2));color:var(--ink);font:17px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+h1,.big,button{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400}
+main{position:relative;z-index:1;width:min(560px,92vw);margin:0 auto;padding:36px 0 60px;text-align:center}
+.screen[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.flake{position:absolute;top:-12px;color:#fff;opacity:.8;animation:snow linear infinite}
+@keyframes snow{to{transform:translateY(105vh) translateX(30px)}}
+#tree{position:fixed;left:50%;bottom:0;transform:translateX(-50%);height:min(92vh,760px);width:auto;max-width:130vw;z-index:0;pointer-events:none;opacity:.55}
+#tree .lt{animation:tw 1.6s ease-in-out infinite}
+#tree .lt:nth-child(3n){animation-delay:.5s}#tree .lt:nth-child(3n+1){animation-delay:1s}
+#tree .star{animation:glow 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tw{50%{opacity:.25}}
+@keyframes glow{50%{transform:scale(1.12);filter:drop-shadow(0 0 12px #ffd76a)}}
+</style>
+<svg id="tree" viewBox="0 0 300 420" aria-hidden="true">
+  <path class="star" d="M150 6 L158 28 L182 28 L163 42 L170 65 L150 51 L130 65 L137 42 L118 28 L142 28 Z" fill="#ffd76a"/>
+  <path d="M150 58 L215 150 L188 150 L245 240 L214 240 L280 345 L20 345 L86 240 L55 240 L112 150 L85 150 Z" fill="#1f7a52"/>
+  <path d="M150 58 L215 150 L188 150 L245 240 L214 240 L280 345 L150 345 Z" fill="#17603f"/>
+  <path d="M100 140 Q150 165 200 140 M80 228 Q150 262 222 228 M52 330 Q150 372 250 330" stroke="#f2b544" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
+  <rect x="132" y="345" width="36" height="50" rx="4" fill="#6b4020"/>
+  <rect x="70" y="378" width="46" height="36" rx="4" fill="#e0483e"/><rect x="89" y="378" width="8" height="36" fill="#ffd76a"/>
+  <rect x="186" y="370" width="54" height="44" rx="4" fill="#f2b544"/><rect x="209" y="370" width="8" height="44" fill="#e0483e"/>
+  <g>
+    <circle class="lt" cx="125" cy="150" r="6" fill="#ff6b5e"/><circle class="lt" cx="150" cy="157" r="6" fill="#ffd76a"/><circle class="lt" cx="176" cy="150" r="6" fill="#7fd4ff"/>
+    <circle class="lt" cx="100" cy="240" r="6" fill="#ffd76a"/><circle class="lt" cx="130" cy="250" r="6" fill="#7fd4ff"/><circle class="lt" cx="165" cy="252" r="6" fill="#ff6b5e"/><circle class="lt" cx="200" cy="242" r="6" fill="#ffd76a"/>
+    <circle class="lt" cx="75" cy="340" r="6" fill="#7fd4ff"/><circle class="lt" cx="115" cy="352" r="6" fill="#ff6b5e"/><circle class="lt" cx="150" cy="356" r="6" fill="#ffd76a"/><circle class="lt" cx="190" cy="352" r="6" fill="#7fd4ff"/><circle class="lt" cx="228" cy="340" r="6" fill="#ff6b5e"/>
+    <circle class="lt" cx="150" cy="105" r="5" fill="#ff6b5e"/><circle class="lt" cx="120" cy="200" r="5" fill="#ffd76a"/><circle class="lt" cx="185" cy="205" r="5" fill="#ff6b5e"/><circle class="lt" cx="150" cy="300" r="5" fill="#7fd4ff"/><circle class="lt" cx="95" cy="295" r="5" fill="#ffd76a"/><circle class="lt" cx="210" cy="298" r="5" fill="#ffd76a"/>
+  </g>
+</svg>
+<div id="snow" aria-hidden="true"></div>
+<main>
+
+<style>
+#start h1{font-size:clamp(32px,8vw,46px);line-height:1.1;margin:26px 0 8px}
+#start p{color:var(--mute);margin:0 0 26px}
+.nameForm{display:flex;flex-direction:column;gap:12px;align-items:center}
+input{font:inherit;font-size:20px;text-align:center;width:min(300px,100%);padding:12px 16px;border-radius:14px;border:2px solid var(--gold);background:#fffdf6;color:#2b2420}
+input:focus{outline:3px solid #fff;outline-offset:2px}
+.btn{border:0;border-radius:14px;padding:12px 26px;min-height:48px;font-size:19px;cursor:pointer;background:var(--gold);color:#3a2408;box-shadow:0 4px 0 #b07a1c}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b07a1c}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--mute);box-shadow:none;border:2px solid #2f6b52}
+.hint{font-size:14px;color:#ffb3ab;min-height:22px;margin:0}
+</style>
+<section class="screen" id="start">
+  <h1>잠깐! 이름부터 알려줘</h1>
+  <p>이 포춘쿠키는 딱 한 사람만 열 수 있거든 🔒</p>
+  <div class="nameForm" id="nameForm">
+    <input id="nameIn" maxlength="12" placeholder="이름 입력" autocomplete="off" aria-label="이름">
+    <p class="hint" id="hint"></p>
+    <button class="btn" type="button" id="getCookie">내 포춘쿠키 받기 🥠</button>
+  </div>
+</section>
+
+<style>
+#cookieScreen h1{font-size:clamp(28px,7vw,40px);line-height:1.15;margin:22px 0 4px}
+#cookieScreen .sub{color:var(--mute);margin:0}
+.stage{position:relative;height:300px;margin:6px auto 0;max-width:420px}
+.cookie{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;overflow:visible;-webkit-tap-highlight-color:transparent}
+.cookie:focus{outline:none}
+.cookie:focus-visible .whole{filter:drop-shadow(0 0 10px #fff)}
+.cookie .half{transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s .3s;transform-box:view-box;transform-origin:210px 150px}
+.cookie.idle .whole{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.cookie.shake .whole{animation:shake .45s}
+@keyframes shake{20%{transform:rotate(-7deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
+.cookie.open .left{transform:translate(-80px,40px) rotate(-38deg);opacity:0}
+.cookie.open .right{transform:translate(80px,40px) rotate(38deg);opacity:0}
+.cookie .crack{opacity:0;transition:opacity .15s}
+.cookie.shake .crack,.cookie.open .crack{opacity:1}
+.crumbs span{position:absolute;left:50%;top:55%;width:9px;height:9px;border-radius:3px;background:var(--gold);opacity:0}
+.cookie.open~.crumbs span{animation:crumb .8s ease-out forwards}
+@keyframes crumb{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(200deg)}}
+.tap{margin:0;color:var(--gold);font-family:Jua,sans-serif;font-size:18px;animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.4}}
+</style>
+<section class="screen" id="cookieScreen" hidden>
+  <h1 id="cookieTitle">너만을 위한 포춘쿠키</h1>
+  <p class="sub">안에 뭐가 들었는지는 쿠키도 몰라</p>
+  <div class="stage">
+    <svg class="cookie idle" id="cookie" viewBox="0 0 420 300" role="button" tabindex="0" aria-label="포춘쿠키 깨기">
+      <defs>
+        <linearGradient id="ck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#f2b544"/><stop offset="1" stop-color="#c98a24"/></linearGradient>
+        <linearGradient id="ckIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a53a"/><stop offset="1" stop-color="#a86d16"/></linearGradient>
+      </defs>
+      <ellipse cx="210" cy="250" rx="130" ry="16" fill="#000" opacity=".25"/>
+      <g class="whole" style="transform-box:view-box;transform-origin:210px 160px">
+        <rect x="196" y="128" width="40" height="64" rx="3" fill="var(--paper)" transform="rotate(-8 216 160)"/>
+        <g class="half left">
+          <path d="M210 92 C170 66 92 74 70 130 C54 172 82 222 136 226 C170 228 196 206 210 184 Z" fill="url(#ck)"/>
+          <path d="M210 120 C186 112 150 130 146 168 C144 190 166 206 190 200 C200 196 206 190 210 184 Z" fill="url(#ckIn)" opacity=".85"/>
+          <path d="M98 124 C110 104 140 92 168 94" stroke="#fff3cf" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>
+        </g>
+        <g class="half right">
+          <path d="M210 92 C250 66 328 74 350 130 C366 172 338 222 284 226 C250 228 224 206 210 184 Z" fill="url(#ck)"/>
+          <path d="M210 120 C234 112 270 130 274 168 C276 190 254 206 230 200 C220 196 214 190 210 184 Z" fill="url(#ckIn)" opacity=".85"/>
+        </g>
+        <path class="crack" d="M210 94 L202 116 L216 132 L204 152 L214 170 L208 184" stroke="#6b4010" stroke-width="3" fill="none" stroke-linejoin="round"/>
+      </g>
+    </svg>
+    <div class="crumbs" id="crumbs"></div>
+  </div>
+  <p class="tap" id="tap">👆 톡 건드려봐</p>
+</section>
+
+<style>
+.slip{position:relative;background:var(--paper);color:#2b2420;border-radius:6px;padding:26px 22px 22px;margin:4px auto 0;max-width:440px;box-shadow:0 14px 30px rgba(0,0,0,.35);animation:unfold .6s cubic-bezier(.2,.9,.3,1.3) both;transform-origin:50% 0}
+.slip::before,.slip::after{content:"";position:absolute;top:0;bottom:0;width:10px;background:radial-gradient(circle at 0 50%,transparent 5px,var(--paper) 5.5px) 0 0/10px 14px repeat-y}
+.slip::before{left:-9px;transform:scaleX(-1)}.slip::after{right:-9px}
+@keyframes unfold{from{transform:scaleY(.05) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+.slip .head{font-family:Jua,sans-serif;font-size:clamp(28px,7vw,36px);line-height:1.15;color:var(--red);margin:0 0 10px}
+.slip .body{font-size:19px;margin:0 0 16px}
+.slip .xmas{white-space:pre-line;margin:0;padding-top:14px;border-top:2px dashed #e6d9c4;color:#1b5a40;font-size:17px}
+.slip .lucky{margin:10px 0 0;font-size:14px;color:#9a8a7a}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.count{margin-top:16px;font-size:14px;color:var(--mute)}
+</style>
+<section class="screen" id="result" hidden>
+  <div class="slip" id="slip">
+    <p class="head" id="head"></p>
+    <p class="body" id="msg"></p>
+    <p class="xmas" id="xmas"></p>
+    <p class="lucky" id="lucky"></p>
+  </div>
+  <div class="actions">
+    <button class="btn" id="again">하나 더 깨기 🥠</button>
+    <button class="btn ghost" id="rename">이름 바꾸기</button>
+  </div>
+  <p class="count" id="count"></p>
+</section>
+</main>
+
+<script>
+{
+const HEADS=['고생했어!','할 수 있어!','잘하고 있어!','진짜 대단해!','오늘도 수고했어!'];
+const MSGS=[
+ '여기까지 온 것만으로도 이미 충분히 잘한 거야.',
+ '할 수 있어. 쿠키가 그렇게 말했으면 그런 거야.',
+ '넌 생각보다 훨씬 잘하고 있어. 쿠키가 다 봤어.',
+ '힘들면 잠깐 쉬어도 돼. 쿠키도 구워질 땐 오븐에서 쉬거든.',
+ '오늘의 운세: 결국 해냄. 확률 100%. 환불 불가.',
+ '산타가 방금 너를 "착한 애" 리스트에 적었대 ✍️',
+ '느려도 괜찮아. 멈추지만 않으면 도착해.',
+ '따뜻한 거 한 잔 마시고 다시 가자 ☕',
+ '지금 이 쪽지 읽는 너, 꽤 멋있다.',
+ '포기하고 싶으면 일단 내일로 미뤄. 그럼 아직 포기 안 한 거야.',
+ '네가 버틴 오늘이 나중에 엄청 든든할 거야.',
+ '루돌프도 코 빨개질 때까지 달렸어. 너도 거의 다 왔어 🦌',
+ '올 한 해 버텨낸 너한테 쿠키가 박수 보내는 중 👏',
+ '올해의 MVP는 누가 뭐래도 너야 🏆'
+];
+const LUCKY=['🔔 방울','🧦 양말','⭐ 별','🍪 쿠키','🧣 목도리','☃️ 눈사람','🎁 선물상자','🕯️ 촛불'];
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let name=store.get('cookieName')||'';
+let opened=0,last=-1,busy=false;
+
+/* 눈 내리기 */
+const snow=$('snow');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce){
+  snow.innerHTML=Array.from({length:40},()=>{
+    const s=6+Math.random()*12;
+    return `<span class="flake" style="left:${Math.random()*100}vw;font-size:${s}px;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*12}s">❄</span>`;
+  }).join('');
+}
+
+function xmasLine(){
+  return '올해도 벌써 끝나가네. 한 해 동안 정말 수고했어 🎁\n🎄 곧 크리스마스니까 조금만 더 힘내보자!';
+}
+
+function show(id){['start','cookieScreen','result'].forEach(s=>$(s).hidden=s!==id)}
+
+function toCookie(){
+  $('cookieTitle').textContent=name+'만을 위한 포춘쿠키';
+  const c=$('cookie');c.setAttribute('class','cookie idle');
+  $('tap').textContent='👆 톡 건드려봐';
+  busy=false;show('cookieScreen');
+}
+
+function takeName(){
+  const v=$('nameIn').value.trim();
+  if(!v){$('hint').textContent='이름 없으면 쿠키가 안 열려 🙅 (진짜임)';$('nameIn').focus();return}
+  name=v;store.set('cookieName',name);$('hint').textContent='';toCookie();
+}
+$('getCookie').addEventListener('click',takeName);
+$('nameIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();takeName()}});
+
+/* 부스러기 */
+$('crumbs').innerHTML=Array.from({length:14},(_,i)=>{
+  const a=i/14*Math.PI*2,r=90+Math.random()*70;
+  return `<span style="--x:${Math.round(Math.cos(a)*r)}px;--y:${Math.round(Math.sin(a)*r)}px"></span>`;
+}).join('');
+
+function crack(){
+  if(busy)return;busy=true;
+  const c=$('cookie');
+  c.setAttribute('class','cookie shake');
+  $('tap').textContent='어어… 금 간다…!';
+  setTimeout(()=>{
+    c.setAttribute('class','cookie open');
+    $('tap').textContent='쩍! 🥠';
+    setTimeout(reveal,650);
+  },reduce?0:480);
+}
+$('cookie').addEventListener('click',crack);
+$('cookie').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();crack()}});
+
+function reveal(){
+  let k;do{k=Math.floor(Math.random()*MSGS.length)}while(k===last&&MSGS.length>1);
+  last=k;opened++;
+  $('head').textContent=name+', '+HEADS[Math.floor(Math.random()*HEADS.length)];
+  $('msg').textContent=MSGS[k];
+  $('xmas').textContent=xmasLine();
+  $('lucky').textContent='오늘의 행운 아이템: '+LUCKY[Math.floor(Math.random()*LUCKY.length)]+' · 행운의 숫자: 1 (세상에 하나뿐인 '+name+')';
+  $('count').textContent=opened===1?'':'오늘 깬 쿠키: '+opened+'개 · 쿠키 공장 풀가동 중 🏭';
+  const s=$('slip');s.style.animation='none';void s.offsetWidth;s.style.animation='';
+  show('result');
+}
+
+$('again').addEventListener('click',toCookie);
+$('rename').addEventListener('click',()=>{$('nameIn').value=name;show('start');$('nameIn').focus()});
+
+if(name){$('nameIn').value=name}
+show('start');
+}
+</script>
+</body>
+</html>
